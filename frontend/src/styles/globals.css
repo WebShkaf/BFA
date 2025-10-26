@@ -1,0 +1,210 @@
+/* frontend/src/styles/globals.css */
+
+/* --- НОВАЯ ЦВЕТОВАЯ СХЕМА ИЗ ПРЕЗЕНТАЦИИ --- */
+:root {
+  /* Основные цвета из презентации */
+  --primary: #41349D;       /* Темно-фиолетовый */
+  --primary-light: #9747FF; /* Ярко-фиолетовый */
+  --secondary: #85EA24;     /* Электрик-зеленый */
+  --background: #F2F2F2;   /* Очень светло-серый */
+  --surface: #FFFFFF;      /* Белый */
+  --text: #1D1D1D;          /* Очень тёмно-серый (почти чёрный) */
+  --text-secondary: #7F8C8D; /* Серый */
+  --border: #BDC3C7;        /* Светло-серый */
+  --shadow: rgba(0, 0, 0, 0.1); /* Тень */
+  --success: #2ECC71;        /* Успех */
+  --danger: #E74C3C;         /* Ошибка/опасность */
+
+  /* Градиенты на основе новых цветов */
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-light));
+  --gradient-secondary: linear-gradient(135deg, var(--secondary), #7fffd4); /* Аквамариновый оттенок */
+  --gradient-accent: linear-gradient(135deg, var(--primary), var(--secondary));
+
+  /* Размеры шрифтов */
+  --font-size-small: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-large: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+
+  /* Отступы */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+
+  /* Радиусы */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+/* --- КОНЕЦ НОВОЙ ЦВЕТОВОЙ СХЕМЫ --- */
+
+
+/* --- СБРОС СТИЛЕЙ И БАЗОВЫЕ СТИЛИ --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: var(--spacing-sm);
+  color: var(--primary);
+}
+
+p {
+  margin-bottom: var(--spacing-sm);
+  color: var(--text-secondary);
+}
+
+a {
+  color: var(--primary-light);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  font-size: var(--font-size-base);
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: var(--font-size-base);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(65, 52, 157, 0.2); /* Тень от --primary */
+}
+
+/* Общие классы */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+.BackGround {
+  background-image: url('../assets/images/BG5.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: repeat;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 12px var(--shadow);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.btn {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-lg);
+  font-weight: bold;
+  text-align: center;
+  display: inline-block;
+  transition: all 0.2s ease;
+  border: 2px solid transparent; /* Для эффекта */
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+.btn-secondary {
+  background: var(--gradient-secondary);
+  color: var(--text); /* Текст на светлом фоне должен быть тёмным */
+}
+
+.btn-secondary:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.progress-bar {
+  height: 8px;
+  background-color: #eee;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: var(--spacing-sm) 0;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--gradient-secondary);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* --- АДАПТИВНОСТЬ --- */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--spacing-sm);
+  }
+
+  .card {
+    padding: var(--spacing-md);
+  }
+
+  h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  h2 {
+    font-size: var(--font-size-xl);
+  }
+
+  /* Добавь больше правил для адаптации других элементов по необходимости */
+}
+/* --- КОНЕЦ АДАПТИВНОСТИ --- */

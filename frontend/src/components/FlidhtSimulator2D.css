@@ -1,0 +1,40 @@
+/* frontend/src/components/FlightSimulator2D.css */
+
+.flight-simulator-2d {
+  padding: var(--spacing-md);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.simulator-title {
+  color: var(--primary);
+  margin-bottom: var(--spacing-sm);
+  text-align: center;
+}
+
+.simulator-canvas-container {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f0f4f8; /* Светлый фон для контраста */
+}
+
+.simulator-canvas {
+  display: block;
+  background: #f0f4f8;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.simulator-info {
+  text-align: center;
+  margin-top: var(--spacing-sm);
+  color: var(--text-secondary);
+  font-size: var(--font-size-small);
+}

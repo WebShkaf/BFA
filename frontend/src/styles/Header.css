@@ -1,0 +1,93 @@
+/* frontend/src/components/Header.css */
+
+.header {
+  background-color: var(--surface);
+  box-shadow: 0 2px 8px var(--shadow);
+  padding: var(--spacing-sm) 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between; /* Распределяем левую и правую навигацию по краям */
+  align-items: center; /* Выравниваем элементы по вертикальному центру */
+  position: relative; /* Для позиционирования логотипа по центру */
+}
+
+/* --- СТИЛИ ДЛЯ НОВОЙ СТРУКТУРЫ --- */
+.nav-left {
+  order: 1; /* Левая навигация первая */
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.header-logo {
+  order: 2; /* Логотип посередине */
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.logo-image {
+  height: 100px; /* Или другой подходящий размер */
+  width: auto;
+}
+
+
+.nav-right {
+  order: 3; /* Правая навигация последняя */
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+/* --- КОНЕЦ СТИЛЕЙ ДЛЯ НОВОЙ СТРУКТУРЫ --- */
+
+
+.nav-link {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--primary-light);
+}
+
+.profile-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gradient-accent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .header-container {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-left, .nav-right {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin-top: var(--spacing-sm);
+  }
+
+  .header-logo {
+    order: 1;
+    position: static;
+    transform: none;
+    margin-bottom: var(--spacing-sm);
+  }
+}

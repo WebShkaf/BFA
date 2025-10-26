@@ -1,0 +1,177 @@
+/* frontend/src/components/PracticeAssembly.css */
+
+/* --- СТИЛИ ДЛЯ ПРАКТИКИ СБОРКИ --- */
+.practice-assembly {
+  padding: var(--spacing-lg) 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Заголовок практики */
+.practice-assembly-title {
+  color: var(--primary);
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-2xl);
+}
+
+/* Описание практики */
+.practice-assembly-description {
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-lg);
+  font-size: var(--font-size-large);
+}
+
+/* Заголовок палитры компонентов */
+.components-palette-title {
+  color: var(--primary);
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-size-xl);
+}
+
+/* Заголовок области сборки */
+.assembly-frame-title {
+  color: var(--primary);
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-size-xl);
+}
+
+/* Перетаскиваемый компонент */
+.draggable-component {
+  padding: var(--spacing-sm);
+  margin: var(--spacing-xs) 0;
+  /* background: var(--primary); */ /* Убираем сплошной цвет */
+  color: white;
+  border-radius: var(--radius-md);
+  cursor: grab;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* Плавные переходы */
+  border: 1px solid var(--border); /* Добавляем границу */
+  background-color: var(--surface); /* Белый фон */
+  color: var(--text); /* Цвет текста */
+}
+
+.draggable-component:hover {
+  transform: translateY(-2px); /* Немного поднимаем при наведении */
+  box-shadow: 0 4px 8px var(--shadow); /* Добавляем тень при наведении */
+}
+
+/* Изображение компонента в палитре */
+.drone-component-image {
+  width: 30px;
+  height: 30px;
+  object-fit: contain; /* Изображение полностью помещается в контейнер */
+  border-radius: var(--radius-sm); /* Небольшое скругление углов */
+}
+
+/* Заглушка для изображения компонента в палитре */
+.drone-component-placeholder {
+  width: 30px;
+  height: 30px;
+  background-color: var(--primary);
+  border-radius: var(--radius-sm);
+}
+
+/* Имя компонента в палитре */
+.drone-component-name {
+  font-weight: 500;
+  color: var(--text); /* Цвет текста */
+}
+
+/* Область сборки (рама дрона) */
+.assembly-frame {
+  width: 300px;
+  height: 300px;
+  /* border: 2px dashed var(--primary); */ /* Убираем сплошную рамку */
+  border-radius: var(--radius-lg);
+  /* background-color: #333; */ /* Убираем темный фон */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary); /* Используем цвет вторичного текста */
+  position: relative;
+  /* background-image: url('/assets/images/drone_components/frame_background.png'); */ /* Фоновое изображение рамы */
+  background-size: contain; /* Изображение полностью помещается в контейнер */
+  background-position: center; /* Центрируем изображение */
+  background-repeat: no-repeat; /* Не повторяем изображение */
+  box-shadow: 0 4px 12px var(--shadow); /* Добавляем тень */
+  margin: 0 auto; /* Центрируем раму */
+}
+
+/* Установленный компонент на раме */
+.placed-component {
+  position: absolute;
+  width: 40px; /* Фиксированная ширина */
+  height: 40px; /* Фиксированная высота */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10; /* Поверх рамы */
+}
+
+/* Изображение установленного компонента */
+.placed-component-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Изображение полностью помещается в контейнер */
+  border-radius: var(--radius-sm); /* Небольшое скругление углов */
+}
+
+/* Заглушка для изображения установленного компонента */
+.placed-component-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: var(--primary);
+  border-radius: var(--radius-sm);
+}
+
+/* --- АДАПТИВНОСТЬ --- */
+@media (max-width: 768px) {
+  .practice-assembly {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+
+  .practice-assembly-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .practice-assembly-description {
+    font-size: var(--font-size-base);
+  }
+
+  .components-palette-title,
+  .assembly-frame-title {
+    font-size: var(--font-size-large);
+  }
+
+  .assembly-frame {
+    width: 100%; /* Рама занимает всю ширину на мобильных */
+    max-width: 300px; /* Но не больше 300px */
+    height: auto; /* Высота автоматическая */
+    aspect-ratio: 1 / 1; /* Сохраняем квадратную форму */
+  }
+
+  .draggable-component {
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+
+  .drone-component-image,
+  .drone-component-placeholder {
+    width: 25px;
+    height: 25px;
+  }
+
+  .placed-component {
+    width: 35px;
+    height: 35px;
+  }
+
+  .placed-component-image,
+  .placed-component-placeholder {
+    width: 100%;
+    height: 100%;
+  }
+}
+/* --- КОНЕЦ АДАПТИВНОСТИ --- */

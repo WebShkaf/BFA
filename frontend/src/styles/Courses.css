@@ -1,0 +1,219 @@
+/* frontend/src/pages/Courses.css */
+
+/* --- СТИЛИ ДЛЯ СТРАНИЦЫ СПИСКА КУРСОВ --- */
+.courses-page {
+  padding: var(--spacing-lg) 0; /* Отступы сверху и снизу */
+  min-height: calc(100vh - 120px); /* Пример: высота экрана минус высота Header/Footer */
+}
+
+/* Заголовок страницы и кнопка создания */
+.courses-header {
+  display: flex;
+  justify-content: space-between; /* Распределяет заголовок и кнопку по краям */
+  align-items: center; /* Выравнивает элементы по вертикальному центру */
+  margin-bottom: var(--spacing-lg); /* Отступ снизу */
+}
+
+/* Заголовок "Мои курсы" */
+.courses-title {
+  margin: 0; /* Убираем стандартные отступы у h1 */
+  color: var(--primary); /* Цвет из палитры */
+  font-size: var(--font-size-3xl); /* Большой размер шрифта */
+}
+
+/* Панель управления (поиск, фильтр) */
+.courses-controls {
+  display: flex;
+  gap: var(--spacing-md); /* Промежуток между элементами панели */
+  margin-bottom: var(--spacing-lg); /* Отступ снизу */
+  flex-wrap: wrap; /* Позволяем элементам переноситься на новую строку на маленьких экранах */
+  align-items: center; /* Выравниваем элементы по центру по вертикали */
+}
+
+/* Поле поиска */
+.courses-search,
+.courses-filter {
+  padding: var(--spacing-sm) var(--spacing-md); /* Внутренние отступы */
+  border: 1px solid var(--border); /* Граница из палитры */
+  border-radius: var(--radius-md); /* Скругление углов из палитры */
+  font-size: var(--font-size-base); /* Размер шрифта */
+  background-color: var(--surface); /* Фон из палитры */
+  color: var(--text); /* Цвет текста из палитры */
+  flex-grow: 1; /* Элементы растягиваются, занимая доступное пространство */
+  min-width: 200px; /* Минимальная ширина для удобства */
+}
+
+/* Фокус на полях ввода */
+.courses-search:focus,
+.courses-filter:focus {
+  outline: none; /* Убираем стандартный outline */
+  border-color: var(--primary); /* Меняем цвет границы на акцентный */
+  box-shadow: 0 0 0 2px rgba(65, 52, 157, 0.2); /* Добавляем тень от --primary */
+}
+
+/* Сообщение "Курсы не найдены" */
+.courses-empty {
+  text-align: center; /* Центрируем текст */
+  color: var(--text-secondary); /* Цвет вторичного текста из палитры */
+  font-size: var(--font-size-xl); /* Размер шрифта */
+  margin-top: var(--spacing-xl); /* Отступ сверху */
+}
+
+/* Сетка курсов */
+.courses-grid {
+  display: grid;
+  /* Определяем количество колонок: минимум 300px ширина, максимум 3 колонки */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-lg); /* Промежуток между карточками */
+}
+
+/* Карточка курса */
+.course-card {
+  display: flex;
+  flex-direction: column; /* Располагаем элементы вертикально */
+  text-decoration: none; /* Убираем подчеркивание у ссылки-карточки */
+  color: inherit; /* Наследуем цвет текста */
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* Плавные переходы */
+  height: 100%; /* Карточка занимает всю высоту ячейки сетки */
+}
+
+/* Hover на карточке курса */
+.course-card:hover {
+  transform: translateY(-5px); /* Немного поднимаем карточку при наведении */
+  box-shadow: 0 12px 24px var(--shadow); /* Увеличиваем тень при наведении */
+}
+
+/* Изображение обложки курса */
+.course-cover-image {
+  width: 100%; /* Занимает всю ширину карточки */
+  height: 160px; /* Фиксированная высота */
+  object-fit: cover; /* Обрезаем изображение, чтобы оно заполнило контейнер */
+  border-top-left-radius: var(--radius-lg); /* Скругляем верхние углы */
+  border-top-right-radius: var(--radius-lg); /* Скругляем верхние углы */
+}
+
+/* Заглушка для обложки */
+.course-cover-placeholder {
+  width: 100%;
+  height: 160px;
+  background-color: #f0f0f0; /* Светло-серый фон */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: var(--font-size-small);
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+}
+
+/* Информация о курсе внутри карточки */
+.course-info {
+  padding: var(--spacing-md); /* Внутренние отступы */
+  flex-grow: 1; /* Занимает всё доступное пространство внутри карточки */
+  display: flex;
+  flex-direction: column; /* Элементы внутри info тоже вертикально */
+}
+
+/* Название курса */
+.course-title {
+  margin: 0 0 var(--spacing-xs) 0; /* Отступы */
+  font-size: var(--font-size-xl); /* Размер шрифта */
+  color: var(--primary); /* Цвет из палитры */
+  flex-grow: 1; /* Позволяет заголовку "вытягивать" пространство, если описание короткое */
+}
+
+/* Описание курса */
+.course-description {
+  margin: 0 0 var(--spacing-sm) 0; /* Отступы */
+  color: var(--text-secondary); /* Цвет вторичного текста */
+  flex-grow: 1; /* Позволяет описанию "вытягивать" пространство */
+  overflow: hidden; /* Обрезаем длинный текст */
+  display: -webkit-box; /* Для ограничения количества строк */
+  /*-webkit-line-clamp: 3; /* Показываем максимум 3 строки */
+  -webkit-box-orient: vertical; /* Вертикальная ориентация */
+}
+
+/* Прогресс курса */
+.course-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm); /* Промежуток между прогресс-баром и текстом */
+  margin-top: auto; /* Прижимаем прогресс к низу info */
+  margin-bottom: var(--spacing-md); /* Отступ снизу */
+}
+
+/* Текст прогресса */
+.progress-text {
+  font-size: var(--font-size-small); /* Маленький размер шрифта */
+  color: var(--text-secondary); /* Цвет вторичного текста */
+  min-width: 40px; /* Минимальная ширина для выравнивания */
+  text-align: right; /* Выравнивание текста по правому краю */
+}
+.centered-container {
+  display: flex;
+  justify-content: center; /* горизонтальное центрирование */
+  align-items: center;     /* вертикальное центрирование */
+  width: 100%;
+  height: 100vh; /* или любая нужная высота */
+}
+/* --- Специальная карточка "Создать курс" --- */
+.course-card--create {
+  background-color: var(--success) !important; /* Фиолетовый */
+  color: var(--primary) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-decoration: none !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 4px 8px var(--shadow) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+  height: 100% !important;
+  padding: var(--spacing-md) !important;
+  position: relative;
+}
+
+.course-card--create:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 12px 24px rgba(106, 13, 173, 0.4) !important;
+}
+
+.course-card--create-text {
+  font-size: var(--font-size-xl) !important;
+  font-weight: bold !important;
+  margin-bottom: var(--spacing-sm) !important; /* Отступ перед иконкой */
+  text-align: center;
+}
+
+.course-card--create-icon {
+  width: 100px; /* или другая нужная ширина */
+  height: auto;
+  opacity: 0.9;
+}
+
+/* --- АДАПТИВНОСТЬ --- */
+@media (max-width: 768px) {
+  /* На мобильных устройствах сетка становится из одной колонки */
+  .courses-grid {
+    grid-template-columns: 1fr; /* Одна колонка */
+  }
+
+  /* Центрируем заголовок и кнопку на мобильных */
+  .courses-header {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  /* Центрируем элементы управления на мобильных */
+  .courses-controls {
+    flex-direction: column;
+  }
+
+  .courses-search,
+  .courses-filter {
+    width: 100%; /* Поля ввода занимают всю ширину на мобильных */
+    min-width: unset; /* Сбрасываем минимальную ширину */
+  }
+
+}
+/* --- КОНЕЦ АДАПТИВНОСТИ --- */

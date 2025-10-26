@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Иконка (favicon) будет автоматически взята из public/vite.svg, если не указана другая -->
+    <!-- <link rel="icon" type="image/svg+xml" href="/vite.svg" /> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Build&Fly Academy</title> <!-- Обновлённый заголовок -->
+
+    <!-- --- Blockly Scripts (подключаются ДО основного скрипта приложения) --- -->
+    <!-- Используем версию 10.3.0, как в предыдущих примерах -->
+    <script src="https://unpkg.com/blockly@10.3.0/blockly_compressed.js"></script>
+    <script src="https://unpkg.com/blockly@10.3.0/blocks_compressed.js"></script>
+    <!-- Язык интерфейса Blockly - русский -->
+    <script src="https://unpkg.com/blockly@10.3.0/msg/js/ru.js"></script>
+    <!-- Генератор кода JavaScript для Blockly -->
+    <script src="https://unpkg.com/blockly@10.3.0/javascript_compressed.js"></script>
+    <!-- --- Конец скриптов Blockly --- -->
+  </head>
+  <body>
+    <!-- Элемент, в который React-приложение будет монтировать себя -->
+    <div id="root"></div>
+    <!-- Основной скрипт приложения, созданный Vite -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
