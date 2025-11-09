@@ -1,0 +1,150 @@
+/* frontend/src/components/FlightSimulator2D.css */
+
+/* --- СТИЛИ ДЛЯ 2D-СИМУЛЯТОРА --- */
+.flight-simulator-2d {
+  padding: var(--spacing-lg) 0;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Заголовок симулятора */
+.simulator-title {
+  color: var(--primary);
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-size-xl);
+}
+
+/* Панель управления симулятором */
+.simulator-controls {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+  flex-wrap: wrap; /* Позволяем элементам переноситься на новую строку на маленьких экранах */
+}
+
+/* Кнопки управления */
+.btn-primary,
+.btn-outline {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-lg);
+  font-weight: bold;
+  text-align: center;
+  display: inline-block;
+  transition: all 0.2s ease;
+  border: 2px solid transparent; /* Для эффекта */
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--primary);
+  color: white;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Счётчик команд */
+.simulator-command-counter {
+  font-size: var(--font-size-small);
+  color: var(--text-secondary);
+  min-width: 120px; /* Минимальная ширина для выравнивания */
+  text-align: center;
+}
+
+/* Контейнер для canvas */
+.simulator-canvas-container {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: var(--spacing-md);
+}
+
+/* Canvas симулятора */
+.simulator-canvas {
+  display: block;
+  background: #f0f4f8; /* Светлый фон */
+  width: 100%; /* Занимает всю ширину контейнера */
+  max-width: 300px; /* Максимальная ширина 300px */
+  height: auto; /* Высота автоматическая */
+  aspect-ratio: 1 / 1; /* Сохраняем квадратную форму */
+}
+
+/* Заголовок сгенерированного кода */
+.code-title {
+  color: var(--primary);
+  margin-bottom: var(--spacing-xs);
+  font-size: var(--font-size-large);
+}
+
+/* Отображение сгенерированного кода */
+.code-display {
+  background-color: #f5f5f5;
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-md);
+  max-height: 300px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-size: var(--font-size-small);
+  margin: 0;
+}
+
+/* --- АДАПТИВНОСТЬ --- */
+@media (max-width: 768px) {
+  .flight-simulator-2d {
+    padding: var(--spacing-sm) var(--spacing-xs);
+  }
+
+  .simulator-title {
+    font-size: var(--font-size-large);
+  }
+
+  .simulator-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-sm);
+  }
+
+  .btn-primary,
+  .btn-outline {
+    width: 100%;
+  }
+
+  .simulator-command-counter {
+    text-align: center;
+    min-width: unset;
+  }
+
+  .simulator-canvas {
+    max-width: 100%;
+  }
+
+  .code-title {
+    font-size: var(--font-size-base);
+  }
+
+  .code-display {
+    font-size: var(--font-size-small);
+  }
+}
+/* --- КОНЕЦ АДАПТИВНОСТИ --- */
+

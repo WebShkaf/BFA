@@ -1,0 +1,152 @@
+/* frontend/src/pages/Profile.css */
+.profile-page {
+  padding: var(--spacing-lg) 0;
+  min-height: calc(100vh - 120px);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+}
+
+.profile-avatar {
+  flex-shrink: 0;
+}
+
+.avatar-initials {
+  /* Стили задаются inline в JSX */
+}
+
+.profile-info {
+  flex-grow: 1;
+}
+
+.profile-info h1 {
+  margin: 0 0 var(--spacing-xs) 0;
+  font-size: var(--font-size-3xl);
+  color: var(--primary);
+}
+
+.profile-email {
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-large);
+}
+
+.profile-stats {
+  display: flex;
+  gap: var(--spacing-xl);
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: var(--font-size-2xl);
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.stat-label {
+  font-size: var(--font-size-small);
+  color: var(--text-secondary);
+}
+
+.profile-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.profile-section {
+  padding: var(--spacing-lg);
+}
+
+.profile-section h2 {
+  margin-top: 0;
+  margin-bottom: var(--spacing-md);
+  color: var(--primary);
+}
+
+.profile-courses-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.profile-course-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: background-color 0.2s ease;
+}
+
+.profile-course-item:hover {
+  background-color: #f9f9f9;
+}
+
+.profile-course-info {
+  flex-grow: 1;
+}
+
+.profile-course-info h3 {
+  margin: 0 0 var(--spacing-xs) 0;
+  font-size: var(--font-size-large);
+}
+
+.profile-course-info p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-small);
+}
+
+.profile-course-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.progress-text {
+  font-size: var(--font-size-small);
+  color: var(--text-secondary);
+  min-width: 40px;
+  text-align: right;
+}
+
+.profile-footer {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-md) 0;
+}
+
+.profile-footer .btn {
+  min-width: 200px;
+}
+
+@media (max-width: 768px) {
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile-stats {
+    justify-content: center;
+  }
+
+  .profile-course-item {
+    /* flex-direction уже column, ничего не меняем */
+  }
+
+  .profile-footer {
+    justify-content: center;
+  }
+}

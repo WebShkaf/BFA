@@ -1,0 +1,220 @@
+/* frontend/src/styles/Courses.css */
+
+.courses-page {
+  padding: var(--spacing-xl) 0;
+  background-color: var(--background);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.courses-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.courses-title {
+  font-size: var(--font-size-3xl);
+  font-weight: bold;
+  color: var(--text);
+  margin: 0;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-size-base);
+  border-radius: var(--radius-lg);
+  transition: opacity 0.2s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.courses-controls {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.courses-search {
+  flex: 1;
+  min-width: 200px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  background-color: var(--surface);
+  color: var(--text);
+  transition: border-color 0.2s ease;
+}
+
+.courses-search:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(65, 52, 157, 0.2);
+}
+
+.courses-filter {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.courses-filter:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(65, 52, 157, 0.2);
+}
+
+.courses-empty {
+  text-align: center;
+  font-size: var(--font-size-large);
+  color: var(--text-secondary);
+  margin: var(--spacing-xl) 0;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.course-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.course-cover-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+}
+
+.course-info {
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.course-title {
+  font-size: var(--font-size-large);
+  font-weight: bold;
+  margin: 0;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.course-description {
+  font-size: var(--font-size-small);
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.course-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin-top: auto;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background-color: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--gradient-accent); /* Фиолетовый → Зеленый */
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: var(--font-size-small);
+  color: var(--text-secondary);
+  min-width: 30px;
+  text-align: right;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: var(--font-size-small);
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+  align-self: flex-start;
+  margin-top: var(--spacing-sm);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* --- АДАПТИВНОСТЬ --- */
+@media (max-width: 768px) {
+  /* На мобильных устройствах сетка становится из одной колонки */
+  .courses-grid {
+    grid-template-columns: 1fr; /* Одна колонка */
+  }
+
+  /* Центрируем заголовок и кнопку на мобильных */
+  .courses-header {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  /* Центрируем элементы управления на мобильных */
+  .courses-controls {
+    flex-direction: column;
+  }
+
+  .courses-search,
+  .courses-filter {
+    width: 100%; /* Поля ввода занимают всю ширину на мобильных */
+    min-width: unset; /* Сбрасываем минимальную ширину */
+  }
+}
+/* --- КОНЕЦ АДАПТИВНОСТИ --- */

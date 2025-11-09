@@ -1,0 +1,61 @@
+/* --- Цветовая палитра Build&Fly Academy (BFA) --- */
+:root {
+  /* --- Основные цвета (фиолетовый и зелёный) --- */
+  --primary: #5c3ec0;        /* Фиолетовый (акцент, заголовки, кнопки) */
+  --primary-light: #7a5fde; /* Светлее фиолетовый */
+  --success: #8edd58;        /* Зелёный (прогресс, успех, вторичные акценты) */
+  --success-light: #a8ec82;  /* Светлее зелёный */
+
+  /* --- Цвета для темной темы --- */
+  --background-dark: #1a1a1a; /* Тёмный фон */
+  --surface-dark: #2d2d2d;    /* Тёмная поверхность карточек/панелей */
+  --text-dark: #e0e0e0;       /* Светлый текст */
+  --text-secondary-dark: #b0b0b0; /* Вторичный светлый текст */
+  --border-dark: #444444;     /* Тёмная граница */
+
+  /* --- Цвета для светлой темы (по умолчанию) --- */
+  --background-light: #f5f7fa; /* Светлый фон страницы */
+  --surface-light: #ffffff;    /* Белая поверхность карточек/панелей */
+  --text-light: #2c2c2c;       /* Тёмный текст */
+  --text-secondary-light: #666666; /* Вторичный тёмный текст */
+  --border-light: #e0e0e0;     /* Светлая граница */
+
+  /* --- Выбор цветов в зависимости от темы --- */
+  /* Пока что используем светлую тему по умолчанию */
+  --background: var(--background-light);
+  --surface: var(--surface-light);
+  --text: var(--text-light);
+  --text-secondary: var(--text-secondary-light);
+  --border: var(--border-light);
+
+  /* --- Градиенты на основе основных цветов --- */
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-light));
+  --gradient-success: linear-gradient(135deg, var(--success), var(--success-light));
+  --gradient-accent: linear-gradient(135deg, var(--primary), var(--success));
+  --gradient-card: linear-gradient(135deg, rgba(92, 62, 192, 0.03), rgba(142, 221, 88, 0.03)); /* Очень лёгкий градиент для карточек */
+  --gradient-header: linear-gradient(90deg, var(--primary), var(--success)); /* Для шапки */
+  --gradient-button-hover: linear-gradient(45deg, var(--primary-light), var(--success-light)); /* Для кнопок при наведении */
+}
+
+/* --- Тёмная тема --- */
+[data-theme="dark"] {
+  --background: var(--background-dark);
+  --surface: var(--surface-dark);
+  --text: var(--text-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --border: var(--border-dark);
+}
+
+/* --- Общие стили --- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease; /* Плавный переход при смене темы */
+}
