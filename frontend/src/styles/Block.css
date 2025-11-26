@@ -1,0 +1,55 @@
+/* frontend/src/pages/Block.css */
+
+.block-page {
+  padding: var(--spacing-lg) 0;
+  min-height: calc(100vh - 120px); /* Пример */
+}
+
+.block-progress-overview {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.block-progress-overview h2 {
+  margin-bottom: var(--spacing-md);
+}
+
+.block-content-wrapper {
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+}
+
+.block-content {
+  /* Стили для основного контента блока */
+}
+
+.block-title {
+  color: var(--primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.block-theory-body {
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.block-theory-body p {
+  margin-bottom: var(--spacing-md);
+}
+
+.block-theory-body video {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.block-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.block-navigation .btn {
+  flex: 1;
+  max-width: calc(50% - var(--spacing-sm)); /* Пример ширины кнопок */
+}

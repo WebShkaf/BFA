@@ -1,0 +1,29 @@
+/* frontend/src/pages/NotFound.css */
+.not-found-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 120px); /* Пример, учитывая Header и Footer */
+  padding: var(--spacing-lg) 0;
+}
+
+.not-found-content {
+  text-align: center;
+  padding: var(--spacing-xl);
+}
+
+.not-found-content h1 {
+  font-size: 4rem;
+  color: var(--danger);
+  margin-bottom: var(--spacing-sm);
+}
+
+.not-found-content h2 {
+  color: var(--primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.not-found-content p {
+  margin-bottom: var(--spacing-lg);
+  color: var(--text-secondary);
+}

@@ -1,0 +1,166 @@
+/* frontend/src/styles/globals.css */
+
+/* Светлая тема по умолчанию */
+:root {
+  /* Основные цвета из презентации и Figma */
+  --primary: #41349D; /* Темно-фиолетовый */
+  --primary-light: #9747FF; /* Ярко-фиолетовый */
+  --secondary: #85EA24; /* Электрик-зеленый */
+  --background: #F2F2F2; /* Очень светло-серый */
+  --surface: #FFFFFF; /* Белый */
+  --text: #1D1D1D; /* Очень тёмно-серый (почти чёрный) */
+  --text-secondary: #7F8C8D; /* Серый */
+  --border: #BDC3C7; /* Светло-серый */
+  --shadow: rgba(0, 0, 0, 0.1); /* Тень */
+
+  /* Дополнительные цвета */
+  --success: #27ae60;
+  --error: #e74c3c;
+  --warning: #f39c12;
+
+  /* Градиенты на основе новых цветов */
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-light));
+  --gradient-secondary: linear-gradient(135deg, var(--secondary), #7fffd4); /* Аквамариновый оттенок */
+  --gradient-accent: linear-gradient(135deg, var(--primary), var(--secondary));
+
+  /* Размеры шрифтов */
+  --font-size-small: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-large: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+
+  /* Отступы */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+
+  /* Радиусы */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Контейнер */
+  --container-padding: var(--spacing-lg);
+  --container-max-width: 1200px;
+}
+
+/* Темная тема */
+[data-theme="dark"] {
+  --primary: #9747FF; /* Ярко-фиолетовый */
+  --primary-light: #BB86FC; /* Светлее фиолетовый */
+  --secondary: #85EA24; /* Оставим зеленый */
+  --background: #121212; /* Очень темный */
+  --surface: #1E1E1E; /* Темно-серый */
+  --text: #E0E0E0; /* Светло-серый */
+  --text-secondary: #B0B0B0; /* Более светлый серый */
+  --border: #333333; /* Темно-серый */
+  --shadow: rgba(0, 0, 0, 0.3); /* Более темная тень */
+}
+
+/* Альтернатива: Использование prefers-color-scheme */
+/*
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #9747FF;
+    --primary-light: #BB86FC;
+    --secondary: #85EA24;
+    --background: #121212;
+    --surface: #1E1E1E;
+    --text: #E0E0E0;
+    --text-secondary: #B0B0B0;
+    --border: #333333;
+    --shadow: rgba(0, 0, 0, 0.3);
+  }
+}
+*/
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease; /* Плавный переход при смене темы */
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Контейнер */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 12px var(--shadow);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+/* Кнопки */
+.btn {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-lg);
+  font-weight: bold;
+  text-align: center;
+  display: inline-block;
+  transition: all 0.2s ease;
+  border: 2px solid transparent; /* Для эффекта */
+  cursor: pointer;
+  text-decoration: none; /* Убираем подчеркивание у ссылок с классом btn */
+  display: inline-flex; /* Для центрирования иконок */
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* --- АДАПТИВНОСТЬ --- */
+@media (max-width: 768px) {
+  :root {
+    --container-padding: var(--spacing-md);
+  }
+
+  /* Добавь больше правил для адаптации других элементов по необходимости */
+}
+/* --- КОНЕЦ АДАПТИВНОСТИ --- */
