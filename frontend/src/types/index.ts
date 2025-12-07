@@ -5,12 +5,34 @@
 // Тип для одного урока
 export type Lesson = {
   id: string;
-  type: 'theory' | 'assembly-practice' | 'programming-theory' | 'programming-practice' | '3d-simulator'; // Добавлены возможные типы
+  type: 'theory' | 'assembly-practice' | 'programming-theory' | 'programming-practice' | '3d-simulator' | 'test'; // Добавлены возможные типы
   title: string;
   content?: string[]; // Для теории
   mediaUrl?: string; // Для теории
   // Добавьте другие поля, специфичные для урока, если необходимо
   completed: boolean; // Статус завершения урока
+};
+// Тип одного вопроса теста
+export type TestQuestion = {
+  id: string; // Уникальный ID вопроса, например: 'q1', 'q2'
+  text: string; // Текст вопроса
+  options: {
+    label: string; // Например: 'A', 'B', 'C', 'D'
+    text: string;  // Вариант ответа
+  }[];
+  correctOption: string; // Правильный вариант (например: 'B')
+  explanation?: string; // Пояснение (опционально)
+};
+
+// Тип всего теста
+export type ModuleTest = {
+  id: string; // Например: 'test_m1'
+  moduleId: string; // Например: 'm1_intro'
+  title: string;
+  passingScore: number; // Минимальный % или количество правильных ответов (например: 20 из 25 = 80%)
+  totalQuestions: number;
+  timeLimitMinutes?: number; // Ограничение по времени (опционально)
+  questions: TestQuestion[];
 };
 
 // Тип для одного модуля

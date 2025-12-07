@@ -28,7 +28,7 @@ export default function App() {
         <Route path="/course/:id/practice/assembly" element={<PracticeAssembly />} />
         <Route path="/course/:id/practice/blocks" element={<PracticeBlocks />} />
         <Route path="/course/:id/complete" element={<CourseComplete />} />
-        
+        <Route path="/course/:id/test/:testId" element={<ModuleTestPage />} />
       </Routes>
     </BrowserRouter>
   );

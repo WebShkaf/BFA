@@ -2,6 +2,7 @@
 // frontend/src/components/FlightSimulator2D.tsx (фрагмент с правильной загрузкой фона)
 import React, { useEffect, useRef } from 'react';
 import { FlightCommand, DroneState } from '../types/index.ts';
+
 //import './FlightSimulator2D.css';
 
 interface FlightSimulator2DProps {
@@ -34,7 +35,7 @@ const FlightSimulator2D: React.FC<FlightSimulator2DProps> = ({ commands, onCompl
 
     // --- ЗАГРУЗКА ИЗОБРАЖЕНИЯ ДРОНА ---
     const droneImg = new Image();
-    droneImg.src = '/assets/images/drone_simulator/drone_top_view.png';
+    droneImg.src = '/assets/images/drone_top_view.png';
     droneImg.onload = () => {
       droneImageRef.current = droneImg;
       imageLoadErrorRef.current = false;
@@ -61,7 +62,7 @@ const FlightSimulator2D: React.FC<FlightSimulator2DProps> = ({ commands, onCompl
 
     // --- НОВОЕ: ЗАГРУЗКА ИЗОБРАЖЕНИЯ КАРТЫ ---
     const mapImg = new Image();
-    mapImg.src = '/assets/images/forest_map.jpg'; // <-- УКАЖИ ПРАВИЛЬНЫЙ ПУТЬ
+    mapImg.src = '/assets/images/forest_map.png'; // <-- УКАЖИ ПРАВИЛЬНЫЙ ПУТЬ
     mapImg.onload = () => {
       mapImageRef.current = mapImg; // <-- Сохраняем ссылку на загруженное изображение карты
       console.log('FlightSimulator2D: Изображение карты леса загружено');

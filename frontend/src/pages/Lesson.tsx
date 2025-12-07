@@ -9,6 +9,7 @@ import UnitySimulator from '../components/UnitySimulator';
 import TheoryBlock from '../components/TheoryBlock';
 import PracticeAssembly from '../components/PracticeAssembly';
 import PracticeProgramming from '../components/PracticeProgramming';
+import ModuleTestBlock from '../components/ModuleTestBlock';
 
 /**
  * Универсальная страница урока.
@@ -165,6 +166,8 @@ const Lesson: React.FC = () => {
         );
       case 'programming-practice':
         return <PracticeProgramming blockData={lesson} onComplete={handleCompleteLesson} />;
+      case 'test':
+        return <ModuleTestBlock lessonId={lesson.id} courseId={courseId!} onComplete={handleCompleteLesson} />;
       default:
         return <div>Тип урока не поддерживается: {lesson.type}</div>;
     }
